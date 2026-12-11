@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Six is included and has three positions because its cycle length is the temperament minus three.",
+      "clause": "domain",
+      "conclusion": "The domain covers every temperament in the source question, including each exception discussed in the census.",
+      "definitions": "Residues modulo the number of equal divisions encode the source’s additive group of pitch classes.",
+      "dependencies": "This correspondence uses the opening paragraph of Section Four and the residue arithmetic available in Mathlib.",
+      "hypotheses": "The implication places the inclusive lower bound of six before the cycle definitions and the equivalence.",
+      "nonvacuity": "The quantifier includes nine and all larger temperaments, so the domain imposes a genuine classification question.",
+      "quantifiers": "The universal quantifier ranges over all natural numbers meeting the stated lower bound, which are exactly the source integers in range.",
+      "scope_and_credit": "The domain and pitch-group conventions come from David Victor Feldman’s formal setup on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero gives the chromatic class, and the final index gives the largest label, whose representative still has distinct pitches.",
+      "clause": "translation-classes",
+      "conclusion": "The finite index plus two gives the source label, and the translated representative is exactly the set of the three window pitches.",
+      "definitions": "Equality of unordered finite sets after one common shift expresses transposition, as used for the source classes.",
+      "dependencies": "For labels beyond two each representative has a unique positively ordered semitone pair. The chromatic representative has two such pairs, so those other representatives and the chromatic one stay distinct under translation.",
+      "hypotheses": "The lower bound and the index range give class labels from two to two below the temperament and make the representative’s three notes distinct.",
+      "nonvacuity": "For every permitted temperament the class family contains the chromatic class and each representative realizes its own class.",
+      "quantifiers": "Each class index ranges over a finite type of size the temperament minus three, and membership requires some common pitch-class shift.",
+      "scope_and_credit": "Feldman defines these classes in Section Four. Inversion belongs to the later symmetry discussion of full cycles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the last two positions the formulas wrap into the start. At the least permitted length the three indices span all positions.",
+      "clause": "cyclic-word",
+      "conclusion": "The use of modular indices counts windows that cross the end of a written representative of the cyclic word.",
+      "definitions": "Three successive residues index each window, and finite set equality captures membership using the source’s unordered window.",
+      "dependencies": "The cycle length and window rule are taken from Definition Four dot One, and residue addition implements the index arithmetic.",
+      "hypotheses": "The lower bound gives at least three positions. A pitch class can recur in the word if every local window satisfies the class conditions.",
+      "nonvacuity": "Feldman’s nine-tone witness traverses the wraparound chromatic window, so the definition includes a meaningful boundary instance.",
+      "quantifiers": "The word is a function from all cyclic positions to pitch classes, with every position eligible to start a window.",
+      "scope_and_credit": "Feldman’s condition defines cycles before he separately defines the counted convention of a fixed starting pitch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the smallest allowed length the two quantifiers cover three class labels and three starting positions.",
+      "clause": "exact-cover",
+      "conclusion": "The two conjuncts together give the complete sliding-window cover with one occurrence of every class.",
+      "definitions": "Pairwise distinct transposition classes and the finite set equality ensure that a single window cannot realize two different class labels.",
+      "dependencies": "The formal setup enumerates all the classes, and Definition Four dot One imposes exact realization by sliding windows.",
+      "hypotheses": "Under the lower bound the representatives have three distinct elements, so any realizing window has three distinct elements.",
+      "nonvacuity": "The constraints require a global cover, and the source’s nine-tone witness meets that cover with six distinct class occurrences.",
+      "quantifiers": "Every position has a realized class, and for each class there exists exactly one realizing position.",
+      "scope_and_credit": "The exact cover is Feldman’s cycle condition. Counting labeled cycles or identifying entire cycles by symmetry is unnecessary for existence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pitch additions are modulo the temperament, so rising and falling runs crossing the pitch-class origin are included.",
+      "clause": "scalar-order",
+      "conclusion": "On genuine cycles the Lean predicate is equivalent to scalar contour. The remaining orders at that unique window define the zigzag cases.",
+      "definitions": "The two disjuncts impose the ascending and descending consecutive semitone triples as ordered coordinate equalities.",
+      "dependencies": "The exact-cover clause supplies uniqueness of the chromatic window. Section Two and Definition Four dot One supply both scalar orders.",
+      "hypotheses": "For a word satisfying the cycle definition, either order realizes the chromatic class and hence occurs at its unique chromatic window.",
+      "nonvacuity": "The nine-tone witness has a chromatic window with the broken contour given by its final pitch followed by its first two pitches.",
+      "quantifiers": "The Lean property quantifies over a window position and a translating pitch class, with a disjunction between the two orders.",
+      "scope_and_credit": "Feldman distinguishes direct and broken contours. The frozen existence question uses the contour classification of actual cycles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The known empty cases six, seven and eleven fail the first conjunct. Nine meets both conjuncts by the source witness and finite verification.",
+      "clause": "uniqueness",
+      "conclusion": "The equivalence asserts both that nine tones has cycles but no scalar cycles and that every temperament with this combination has nine tones.",
+      "definitions": "The left side describes temperaments that admit cycles whose chromatic windows must always have zigzag contour.",
+      "dependencies": "Table Two separates the empty, all-zigzag and mixed cases, and Appendix E supplies finite evidence for the nine-tone instance.",
+      "hypotheses": "The universal lower bound remains in force, and the existence conjunct restricts the exceptional cases to temperaments where a cycle exists.",
+      "nonvacuity": "The existence conjunct makes the property false at temperaments without cycles even though such temperaments also lack scalar cycles.",
+      "quantifiers": "For every admitted temperament, one existential asserts a trichord cycle and a separate negated existential rules out every scalar trichord cycle.",
+      "scope_and_credit": "Feldman’s second question in Open Problem Thirteen dot Two asks whether the known nine-tone exception is alone. The first question has its own target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fb249a0b71be8bf83260797a3a9511756400d7f83afd0ce2181fe2eb44175201",
+  "repository": "lean4human/L4H-20261211-134228-2C3F-FeldmanScalarTrichordCycleExceptions",
+  "reviewer_operation": "site-review-RjYX7F3WkMWuWpahD1rgsK08MinfpXrGv2eXOC0GvYc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Four and Definition Four dot One fix the pitch group, class representatives, modular window indices, exact cover and both scalar orders. Open Problem Thirteen dot Two lists the empty cases in its first clause and names nine-tone equal temperament in its second clause, which asks whether it is alone. Table Two explicitly distinguishes the category of all-zigzag cycles from the category with no cycles. The Lean equivalence therefore asserts both directions of uniqueness among temperaments admitting cycles, while preserving every cycle and contour condition from the source. Appendix E reports the nine-tone finite checks. The other clause remains separately registered.",
+  "source_digest": "3305ba2d46c1033419e2fb38008b5e52dd771cd14accdd48da2c3d0df055da93",
+  "target_id": "proposition"
+}
