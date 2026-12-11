@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be an integer with $n\\ge 6$. In $n$-tone equal temperament the pitch classes form $\\mathbb Z/n\\mathbb Z$.",
+      "id": "domain",
+      "lean_fragment": "∀ n : ℕ, 6 ≤ n →\n    let realizes (c : ZMod (n - 3) → ZMod n) (i : ZMod (n - 3))\n        (k : Fin (n - 3))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $k$ with $2\\le k\\le n-2$, let $T_k$ be the translation class of the unordered set $\\{0,1,k\\}$. Translations add a common pitch class to the three notes. The equivalence relation uses translations alone.",
+      "id": "translation-classes",
+      "lean_fragment": "let realizes (c : ZMod (n - 3) → ZMod n) (i : ZMod (n - 3))\n        (k : Fin (n - 3)) : Prop :=\n      ∃ t : ZMod n,\n        ({c i, c (i + 1), c (i + 2)} : Finset (ZMod n)) =\n          {t, t + 1, t + ((k.val : ZMod n) + 2)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A trichord cycle is a cyclic word $c_0,\\ldots,c_{m-1}$ of pitch classes with $m=n-3$. Pitch classes may recur in the word. For every position $i$ modulo $m$, the window $\\{c_i,c_{i+1},c_{i+2}\\}$ is a three-element set in one of the classes $T_k$.",
+      "id": "cyclic-word",
+      "lean_fragment": "let realizes (c : ZMod (n - 3) → ZMod n) (i : ZMod (n - 3))\n        (k : Fin (n - 3)) : Prop :=\n      ∃ t : ZMod n,\n        ({c i, c (i + 1), c (i + 2)} : Finset (ZMod n)) =\n          {t, t + 1, t + ((k.val : ZMod n) + 2)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every position $i$ modulo $m$, the window $\\{c_i,c_{i+1},c_{i+2}\\}$ is a three-element set in one of the classes $T_k$. Each class $T_k$ occurs at exactly one position.",
+      "id": "exact-cover",
+      "lean_fragment": "let isCycle (c : ZMod (n - 3) → ZMod n) : Prop :=\n      (∀ i : ZMod (n - 3), ∃ k : Fin (n - 3), realizes c i k) ∧\n      (∀ k : Fin (n - 3), ∃! i : ZMod (n - 3), realizes c i k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The chromatic window is the one in class $T_2$. A trichord cycle is scalar if the ordered triple in that window is $(t,t+1,t+2)$ or $(t+2,t+1,t)$ for a pitch class $t$. All other trichord cycles are zigzag.",
+      "id": "scalar-order",
+      "lean_fragment": "let hasScalarWindow (c : ZMod (n - 3) → ZMod n) : Prop :=\n      ∃ i : ZMod (n - 3), ∃ t : ZMod n,\n        (c i = t ∧ c (i + 1) = t + 1 ∧ c (i + 2) = t + 2) ∨\n        (c i = t + 2 ∧ c (i + 1) = t + 1 ∧ c (i + 2) = t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine whether nine-tone equal temperament is the only equal temperament that admits trichord cycles but has no scalar trichord cycle. Equivalently, is it true that for every $n\\ge 6$, the condition that there exists a trichord cycle and that no trichord cycle is scalar holds if and only if $n=9$?",
+      "id": "uniqueness",
+      "lean_fragment": "((∃ c, isCycle c) ∧ ¬ (∃ c, isCycle c ∧ hasScalarWindow c)) ↔ n = 9",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5cc66d13cf1aadf3a866809f2d8a5f7b80b48462",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes both chromatic contours in cyclic words of pitch classes. It asks whether nine-tone equal temperament is the only temperament that admits a cycle and in which every cycle lacks the direct chromatic contour.",
+      "credit": "David Victor Feldman posed the uniqueness question in The Missing Zigzag. His paper gives a zigzag witness and reports verification of the absence of scalar cycles in nine-tone equal temperament.",
+      "motivation": "A cycle visits each transposition class of semitone trichords once. The order of the chromatic notes can form a direct run or a zigzag. In nine-tone equal temperament every cycle has the zigzag contour.",
+      "statement": "Determine whether nine-tone equal temperament is the only equal temperament that admits trichord cycles but has no scalar trichord cycle. Equivalently, is it true that for every $n\\ge 6$, the condition that there exists a trichord cycle and that no trichord cycle is scalar holds if and only if $n=9$?",
+      "title": "Is nine-tone equal temperament unique in admitting only zigzag trichord cycles?"
+    },
+    "zh": {
+      "contribution": "目标将音级与窗口位置分别表示为循环群，询问在存在三音组周期的等分律中，九等分律是否唯一使所有周期都没有直行半音阶音型。",
+      "credit": "大卫·维克托·费尔德曼在《缺失的锯齿》中提出此唯一性问题。他给出九等分律的锯齿型周期见证，并报告了九等分律不存在直行型周期的核验。",
+      "motivation": "三音组周期恰好遍历每个含半音的平移类一次。半音阶窗口的顺序可以形成直行或锯齿音型。九等分律存在三音组周期，且每个周期的半音阶窗口都呈锯齿型。",
+      "statement": "判断九等分律是否是唯一存在三音组周期却没有直行型三音组周期的律制。对每个 $n\\ge 6$，存在三音组周期且不存在直行型三音组周期是否等价于 $n=9$？",
+      "title": "九等分律是否是唯一只有锯齿型三音组周期的律制？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-134228-2C3F-FeldmanScalarTrichordCycleExceptions",
+  "review_scope": {
+    "boundary_cases": "The lowest permitted temperament gives three positions. The chromatic class is the first class, and the last class reaches exactly two below the temperament. Six, seven and eleven have no cycles according to the paper. Nine has a zigzag witness and no scalar cycle.",
+    "correspondence": {
+      "conclusion": "The positive proposition equates being a temperament with a trichord cycle and with no scalar trichord cycle to being nine-tone equal temperament.",
+      "correspondence": "The finite class index starts at zero, so adding two recovers Feldman’s class labels. The group of indices realizes cyclic windows, and separate existentials encode existence of a cycle and absence of any scalar cycle.",
+      "definitions": "Work with pitch classes modulo the temperament, translation classes of unordered semitone trichords, and cyclic words that cover the classes exactly once. The scalar property refers to the order of the unique chromatic window.",
+      "hypotheses": "The temperament ranges over all integers at least six. Cycles have length three less than the temperament and have cyclic indices.",
+      "reviewer": "site-review-RjYX7F3WkMWuWpahD1rgsK08MinfpXrGv2eXOC0GvYc",
+      "scope": "The second clause of Open Problem Thirteen dot Two is independent. Its first clause covers absence of all cycles. Conjecture Nine dot Three concerns a recurrence for counts of balanced zigzag choices.",
+      "source_statement": "Feldman asks whether nine-tone equal temperament is alone among the temperaments admitting cycles and admitting no scalar cycles."
+    },
+    "dependencies": "The correspondence uses Feldman’s formal setup, Definition Four dot One, the census, and the question. The source’s finite verifications explain the known example, and Lean states the general question using Mathlib definitions.",
+    "domains": "Lean natural numbers with the lower bound exhaust the source integers in range. Pitch classes are residues modulo the temperament, and positions are residues modulo the cycle length.",
+    "nonvacuity": "The explicit existence requirement excludes every temperament with no cycles. The source provides a concrete cycle at nine tones and verifies absence of scalar cycles there.",
+    "preparer": "site-publication-5cc66d13cf1aadf3a866809f2d8a5f7b80b48462",
+    "reviewer": "site-review-RjYX7F3WkMWuWpahD1rgsK08MinfpXrGv2eXOC0GvYc",
+    "source_sha256": "3305ba2d46c1033419e2fb38008b5e52dd771cd14accdd48da2c3d0df055da93",
+    "target_digest": "dc423a1848dff1493d2fbfc893d9a2492c14c519344f478276d766c3168a39c8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Victor Feldman"
+    ],
+    "locator": "Section Thirteen, Open Problem Thirteen dot Two, second clause, page twenty",
+    "path": "README.md",
+    "prior_credit": "David Victor Feldman posed the uniqueness question. Example Two dot Two and the finite verifications in Appendix E establish that nine-tone equal temperament admits a zigzag cycle and has no scalar cycle.",
+    "revision": "5cc66d13cf1aadf3a866809f2d8a5f7b80b48462",
+    "sha256": "3305ba2d46c1033419e2fb38008b5e52dd771cd14accdd48da2c3d0df055da93"
+  },
+  "source_digest": "3305ba2d46c1033419e2fb38008b5e52dd771cd14accdd48da2c3d0df055da93",
+  "sources": {
+    "README.md": {
+      "sha256": "3305ba2d46c1033419e2fb38008b5e52dd771cd14accdd48da2c3d0df055da93"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 6 ≤ n →\n    let realizes (c : ZMod (n - 3) → ZMod n) (i : ZMod (n - 3))\n        (k : Fin (n - 3)) : Prop :=\n      ∃ t : ZMod n,\n        ({c i, c (i + 1), c (i + 2)} : Finset (ZMod n)) =\n          {t, t + 1, t + ((k.val : ZMod n) + 2)}\n    let isCycle (c : ZMod (n - 3) → ZMod n) : Prop :=\n      (∀ i : ZMod (n - 3), ∃ k : Fin (n - 3), realizes c i k) ∧\n      (∀ k : Fin (n - 3), ∃! i : ZMod (n - 3), realizes c i k)\n    let hasScalarWindow (c : ZMod (n - 3) → ZMod n) : Prop :=\n      ∃ i : ZMod (n - 3), ∃ t : ZMod n,\n        (c i = t ∧ c (i + 1) = t + 1 ∧ c (i + 2) = t + 2) ∨\n        (c i = t + 2 ∧ c (i + 1) = t + 1 ∧ c (i + 2) = t)\n    ((∃ c, isCycle c) ∧ ¬ (∃ c, isCycle c ∧ hasScalarWindow c)) ↔ n = 9\n",
+    "state": "preparing",
+    "target_digest": "dc423a1848dff1493d2fbfc893d9a2492c14c519344f478276d766c3168a39c8"
+  },
+  "target_id": "proposition"
+}
