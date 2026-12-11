@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-134228-2C3F-FeldmanScalarTrichordCycleExceptions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine whether nine-tone equal temperament is the only equal temperament that admits trichord cycles but has no scalar trichord cycle. Equivalently, is it true that for every $n\\ge 6$, the condition that there exists a trichord cycle and that no trichord cycle is scalar holds if and only if $n=9$?",
+          "title": "Is nine-tone equal temperament unique in admitting only zigzag trichord cycles?",
+          "value": "The question asks which equal temperaments that admit trichord cycles fail to admit a cycle with a direct chromatic run."
+        },
+        "zh": {
+          "statement": "判断九等分律是否是唯一存在三音组周期却没有直行型三音组周期的律制。对每个 $n\\ge 6$，存在三音组周期且不存在直行型三音组周期是否等价于 $n=9$？",
+          "title": "九等分律是否是唯一只有锯齿型三音组周期的律制？",
+          "value": "本题问的是，在存在三音组周期的律制中，哪些律制没有在半音阶窗口呈现直行音型的周期。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David Victor Feldman"
+        ],
+        "locator": "Section Thirteen, Open Problem Thirteen dot Two, second clause, page twenty",
+        "path": "README.md",
+        "prior_credit": "David Victor Feldman posed the uniqueness question. Example Two dot Two and the finite verifications in Appendix E establish that nine-tone equal temperament admits a zigzag cycle and has no scalar cycle.",
+        "revision": "5cc66d13cf1aadf3a866809f2d8a5f7b80b48462",
+        "sha256": "3305ba2d46c1033419e2fb38008b5e52dd771cd14accdd48da2c3d0df055da93"
+      },
+      "state": "preparing",
+      "target_digest": "dc423a1848dff1493d2fbfc893d9a2492c14c519344f478276d766c3168a39c8"
+    }
+  }
 }
